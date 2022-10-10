@@ -21,4 +21,8 @@ docker exec -u root -t -i container_id /bin/bash
 then you dont need to use sudo before cmd
 apt-get update
 apt-get install nano
+
+How to reset admin password
+https://stackoverflow.com/questions/58989626/how-to-reset-jenkins-admin-account-password-i-am-running-jenkins-in-docker-in-w 
 ```
+
