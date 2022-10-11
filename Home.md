@@ -26,3 +26,11 @@ How to reset admin password
 https://stackoverflow.com/questions/58989626/how-to-reset-jenkins-admin-account-password-i-am-running-jenkins-in-docker-in-w 
 ```
 
+# docker, container and service
+```
+docker ps
+here we can see our container with service up
+so two terms, we have container where our service is up and running
+our container can be like Linux environment where we can have java installed, jenkins etc.
+this is basically starting point where we can have everything we need to make things easier
+```
