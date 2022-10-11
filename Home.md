@@ -32,5 +32,9 @@ docker ps
 here we can see our container with service up
 so two terms, we have container where our service is up and running
 our container can be like Linux environment where we can have java installed, jenkins etc.
+it is isolated process with own operating system
 this is basically starting point where we can have everything we need to make things easier
+
+ docker exec -ti jenkins /bin/bash
+
 ```
