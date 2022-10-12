@@ -29,12 +29,34 @@ https://stackoverflow.com/questions/58989626/how-to-reset-jenkins-admin-account-
 # docker, container and service
 ```
 docker ps
+
 here we can see our container with service up
 so two terms, we have container where our service is up and running
 our container can be like Linux environment where we can have java installed, jenkins etc.
 it is isolated process with own operating system
 this is basically starting point where we can have everything we need to make things easier
 
- docker exec -ti jenkins /bin/bash
+docker exec -ti jenkins /bin/bash
+
+```
+
+# docker next commands
+```
+docker cp script.sh jenkins:/tmp/script.sh
+docker exec -ti jenkins /bin/bash
+
+docker-compose up
+
+sudo systemctl start docker
+sudo systemctl enable docker
+
+sudo usermod -aG docker jenkins
+
+Lets run container with service in jenkins folder where we have our docker compose file with config, in background
+docker compose up --detach
+
+docker restart jenkins 
+
+
 
 ```
