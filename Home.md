@@ -60,3 +60,27 @@ docker restart jenkins
 
 
 ```
+
+# How to execute scripts in remote machine
+```
+we have two choices - create VM or create docker container 
+docker container is basically VM (virtual machine) with all needed stuffs
+we can have VM container which is going to have SSH service
+so we can connect from jenkins container to another container
+and the cool part of it is that we can create this in the same machine without need of creating new VM
+
+we can have something like this:
+[jenkins@localhost centos7]$ cat Dockerfile
+FROM centos:7
+
+RUN yum -y install openssh-server
+
+
+RUN useradd remnote_user && \
+   echo "1234" | passwd remote_user --stdin && \
+   mkdir /home/remote_user/.ssh && \
+   chmod 700 /home/remote_user/.ssh
+
+
+
+```
