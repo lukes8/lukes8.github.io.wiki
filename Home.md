@@ -84,3 +84,33 @@ RUN useradd remnote_user && \
 
 
 ```
+
+now we need to create container for this local docker image
+as we have centos folder then we can specify build context centos where we have our dockerfile for that represents docker image
+so... we add new service/container into docker-compose.yml file where our container is defined
+here you can see that both containers is runnning in the same network
+the only difference is that jenkins is using image from docker hub while centos is using docker image from local folder
+Useful tip: both service names actually specifies DNS names and hence we can simply use them when using ssh
+```
+version: '3'
+services:
+  jenkins:
+    container_name: jenkins
+    image: jenkins/jenkins
+    ports:
+      - "8080:8080"
+    volumes:
+      - "$PWD/jenkins_home:/var/jenkins_home"
+    networks:
+      - net
+  remote_host:
+    container_name: remote-host
+    image: remote-host
+    build:
+      context: centos7
+    networks:
+      - net
+networks:
+  net:
+
+```
